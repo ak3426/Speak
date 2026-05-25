@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anima Metamorphosis — System Audio Fire Visualizer</title>
+    <title>Anima Metamorphosis — 3D Multi-Phase Fire Visualizer</title>
     <style>
         html, body {
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background: #000103; /* Deep Blue-Black Void */
+            background: #010000; /* Absolute Dark Void */
             height: 100vh;
             width: 100vw;
         }
@@ -35,9 +35,9 @@
 
         button {
             padding: 20px 40px;
-            background: rgba(0, 3, 10, 0.95);
+            background: rgba(0, 0, 0, 0.95);
             border: 1px solid rgba(255, 60, 0, 0.35);
-            color: rgba(255, 120, 50, 0.9);
+            color: rgba(255, 100, 30, 0.9);
             cursor: pointer;
             font-family: Arial, sans-serif;
             font-size: 11px;
@@ -48,8 +48,8 @@
         }
 
         button:hover {
-            background: #a62c00;
-            border-color: #00d9ff;
+            background: #ff3c00;
+            border-color: #ffcc00;
             color: #fff;
             box-shadow: 0 0 50px rgba(255, 60, 0, 0.55);
         }
@@ -100,39 +100,40 @@ const fsSource = `#version 300 es
         return mat2(c, -s, s, c);
     }
 
-    // Volumetric 3D Fractal Noise
+    // Volumetric 3D Fractal Noise to fracture shapes into multi-body spiritual elements
     float noise3D(vec3 p) {
-        return sin(p.x * 3.0 + u_time * 0.4) * cos(p.y * 3.0 - u_time * 0.5) * sin(p.z * 3.0 + u_time * 0.2);
+        return sin(p.x * 3.0 + u_time) * cos(p.y * 3.0 - u_time * 1.5) * sin(p.z * 3.0 + u_time * 0.5);
     }
 
     // 3D Scene Geometry (Signed Distance Fields parsing multi-phase transitions)
     float map(vec3 p) {
-        p.yz *= rot(0.15 + sin(u_time * 0.1) * 0.05);
-        p.xz *= rot(u_time * 0.06);
+        // Continuous subtle spatial rotation camera matrix
+        p.yz *= rot(0.15 + sin(u_time * 0.2) * 0.1);
+        p.xz *= rot(u_time * 0.15);
 
         // TRANSFORMATION STEP 1: Core helix structural track coordinates
         vec3 pHelix = p;
-        pHelix.xz *= rot(pHelix.y * 2.5 + u_time * 0.4);
+        pHelix.xz *= rot(pHelix.y * 2.5 + u_time * 1.2);
         float helixCore = length(pHelix.xz) - (0.12 + u_vol * 0.1);
 
-        // TRANSFORMATION STEP 2: The Nebula Dispersion (Outward force driven smoothly by bass)
+        // TRANSFORMATION STEP 2: The Nebula Dispersion (Explosive outward force driven by Bass)
         vec3 pNebula = p;
         float expansionForce = u_bass * 1.4;
         float nebulaField = length(pNebula) - (0.45 + expansionForce);
 
-        // TRANSFORMATION STEP 3: High-Treble Tornado Vortex (Subdued twist speed)
+        // TRANSFORMATION STEP 3: High-Treble Tornado Vortex (Aggressive twist displacement)
         vec3 pVortex = p;
-        pVortex.xz *= rot(u_time * 1.2 + pVortex.y * 6.0 * (1.0 + u_treble * 1.5));
+        pVortex.xz *= rot(u_time * 5.0 + pVortex.y * 6.0 * (1.0 + u_treble * 2.0));
         float vortexField = length(pVortex.xz) - (0.08 + u_treble * 0.3);
 
-        // Blend mathematical states into one fluid system
+        // Blend all mathematical states seamlessly into one fluid system based on voice registers
         float blendedState = mix(helixCore, nebulaField, min(u_bass * 1.5, 1.0));
         blendedState = mix(blendedState, vortexField, min(u_treble * 1.8, 1.0));
 
-        // Fracture the solid structure into floating fluid fire globules
+        // Fracture the solid structure into hundreds of floating fluid fire globules
         float fractureWaves = sin(p.x * 14.0) * cos(p.y * 14.0) * sin(p.z * 14.0) * (0.08 + u_vol * 0.35);
         
-        // Complex surface details moving down a slower timeline
+        // Add extreme surface detail using fractal noise
         float microDetail = noise3D(p * 2.5) * (0.04 + u_treble * 0.2);
 
         return blendedState + fractureWaves + microDetail;
@@ -172,8 +173,8 @@ const fsSource = `#version 300 es
             }
         }
 
-        // Initialize spatial void background canvas color (Dark blue-shifted void)
-        vec3 finalColor = vec3(0.0, 0.002, 0.01);
+        // Initialize spatial void background canvas color
+        vec3 finalColor = vec3(0.002, 0.0, 0.0);
 
         if(hit) {
             vec3 n = getNormal(p);
@@ -182,17 +183,16 @@ const fsSource = `#version 300 es
             
             float diff = max(dot(n, l), 0.0);
 
-            // Calculate glossy specular fire highlights
+            // Calculate highly responsive glossy specular fire sparks
             vec3 viewDir = normalize(ro - p);
             vec3 reflectDir = reflect(-l, n);
             float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32.0);
 
-            // MIXED CONVECTION FLAME GRADIENTS WITH CHILLING NEON BLUE
-            vec3 darkEmber    = vec3(0.12, 0.0, 0.02);   // Quiet shadow pockets
-            vec3 electricBlue = vec3(0.0, 0.45, 0.95);   // Cool combustion grounding accent
-            vec3 crimsonFire  = vec3(0.96, 0.05, 0.0);   // Expanding plasma boundaries
-            vec3 solarGold    = vec3(1.0, 0.72, 0.02);   // Core thermal voice hits
-            vec3 hyperWhite   = vec3(1.0, 0.98, 0.95);   // Blinding focal glints
+            // EXTREME CONVECTION FLAME GRADIENTS
+            vec3 darkEmber   = vec3(0.12, 0.0, 0.01);    // Quiet shadow pockets
+            vec3 crimsonFire = vec3(0.96, 0.04, 0.0);    // Expanding plasma boundaries
+            vec3 solarGold   = vec3(1.0, 0.72, 0.02);    // Core thermal voice hits
+            vec3 hyperWhite  = vec3(1.0, 0.98, 0.95);    // Blinding focal glints
 
             // Transition color metrics depending entirely on global volume amplitude
             vec3 combustionColor = mix(darkEmber, crimsonFire, min(u_vol * 3.5, 1.0));
@@ -200,27 +200,23 @@ const fsSource = `#version 300 es
             // Overdrive the color values into pure yellow-gold when treble registers explode
             combustionColor = mix(combustionColor, solarGold, min(u_treble * 2.8, 1.0));
 
-            // Seamlessly bleed blue into the midtone fire signatures based on audio tracking
-            combustionColor = mix(combustionColor, electricBlue, clamp(u_bass * 1.2 - u_treble * 0.5, 0.0, 0.6));
-
             // Merge shading components together
             vec3 dynamicShading = combustionColor * (diff * 0.9 + 0.2);
             
             // Inject white-hot highlight sparks along fragment surfaces
             dynamicShading += hyperWhite * spec * (0.75 + u_vol * 1.5);
             
-            // Fresnel rim halo calculation showing fire gradients meeting blue horizons
+            // Fresnel rim halo calculation to isolate individual fragment outlines cleanly
             float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
-            vec3 rimColor = mix(crimsonFire, electricBlue, sin(u_time * 0.5) * 0.5 + 0.5);
-            dynamicShading += mix(rimColor, solarGold, u_treble) * rim * (0.35 + u_bass * 0.8);
+            dynamicShading += mix(crimsonFire, solarGold, u_treble) * rim * (0.35 + u_bass * 0.8);
 
             finalColor = dynamicShading;
         }
 
         // Add volumetric light density scatter tracking with ray loop iteration steps
+        // This causes the edges of the flame body to break out in an organic glowing smoke aura
         float auraScatter = float(traceSteps) / 95.0;
-        vec3 auraTone = mix(vec3(0.15, 0.02, 0.0), vec3(0.0, 0.03, 0.15), sin(u_time * 0.3) * 0.5 + 0.5);
-        finalColor += auraTone * pow(auraScatter, 2.5) * (0.6 + u_vol * 2.0);
+        finalColor += vec3(0.15, 0.02, 0.0) * pow(auraScatter, 2.5) * (0.6 + u_vol * 2.0);
 
         // Smooth cinematic focus vignette framing
         float vignette = uv.x * uv.x + uv.y * uv.y;
@@ -270,25 +266,25 @@ const trebleLoc = gl.getUniformLocation(program, "u_treble");
 
 let analyser, freqData, audioContextCreated = false;
 let sVol = 0, sBass = 0, sTreble = 0;
-const sm = 0.04; 
+const sm = 0.11; // Ultra-reactive low-pass dampener filter variable
 
 startBtn.addEventListener("click", async () => {
     if (audioContextCreated) return;
 
     try {
-        // Core modification: Uses display media stream hooks to capture computer desktop/tab audio signals
+        // Changed from getUserMedia to getDisplayMedia to catch speaker/system audio output
         const stream = await navigator.mediaDevices.getDisplayMedia({ 
-            video: true, 
+            video: true,
             audio: {
                 echoCancellation: false,
                 noiseSuppression: false,
                 autoGainControl: false
-            } 
+            }
         });
-        
-        // Critical checkpoint fallback if system audio checkbox isn't toggled
+
+        // Ensure the stream actually contains an audio track
         if (stream.getAudioTracks().length === 0) {
-            alert("CRITICAL: You must check the 'Share system audio' (or 'Share tab audio') checkbox at the bottom left of the window popup!");
+            alert("Make sure to check the 'Share system audio' or 'Share tab audio' checkbox inside the browser sharing window!");
             stream.getTracks().forEach(track => track.stop());
             return;
         }
@@ -296,7 +292,7 @@ startBtn.addEventListener("click", async () => {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.85; 
+        analyser.smoothingTimeConstant = 0.72; // Snappier response scaling
         
         freqData = new Uint8Array(analyser.frequencyBinCount);
         const source = audioCtx.createMediaStreamSource(stream);
@@ -305,8 +301,8 @@ startBtn.addEventListener("click", async () => {
         startBtn.classList.add("active");
         audioContextCreated = true;
     } catch (err) {
-        console.error("System audio routing setup failure:", err);
-        startBtn.textContent = "Error Accessing Audio";
+        console.error("System audio context linkage error:", err);
+        startBtn.textContent = "Error Accessing Speakers";
     }
 });
 
@@ -345,4 +341,43 @@ function resizeCanvas() {
 let lastTime = 0;
 let t = 0;
 
-function animate
+function animate(timestamp) {
+    requestAnimationFrame(animate);
+    resizeCanvas();
+
+    const delta = (timestamp - lastTime) * 0.001;
+    lastTime = timestamp;
+    t += delta;
+
+    let rawAudio = processAudioData();
+
+    if (audioContextCreated) {
+        sVol = sVol * (1 - sm) + rawAudio.vol * sm;
+        sBass = sBass * (1 - sm) + rawAudio.bass * sm;
+        sTreble = sTreble * (1 - sm) + rawAudio.treble * sm;
+    } else {
+        // High-viscosity cosmic drift behavior calculated before user activation
+        sVol = sVol * 0.96 + 0.06 * 0.04;
+        sBass = sBass * 0.96 + 0.08 * 0.04;
+        sTreble = sTreble * 0.96 + 0.04 * 0.04;
+    }
+
+    gl.clearColor(0.002, 0.0, 0.0, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    gl.useProgram(program);
+    gl.bindVertexArray(vao);
+
+    gl.uniform2f(resLoc, gl.canvas.width, gl.canvas.height);
+    gl.uniform1f(timeLoc, t);
+    gl.uniform1f(volLoc, sVol * 4.5);
+    gl.uniform1f(bassLoc, sBass * 4.0);
+    gl.uniform1f(trebleLoc, sTreble * 5.0);
+
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+animate(0);
+</script>
+</body>
+</html>
