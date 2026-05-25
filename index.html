@@ -347,7 +347,7 @@ function animate(timestamp) {
 
     const delta = (timestamp - lastTime) * 0.001;
     lastTime = timestamp;
-    t += delta;
+    t += delta * 0.7;
 
     let rawAudio = processAudioData();
 
